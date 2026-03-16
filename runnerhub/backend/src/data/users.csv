@@ -1,0 +1,19 @@
+id_user,name,email,password,role,favorite_discipline,experience_level,city
+1,Carlos Gómez,carlos.gomez@runnerhub.dev,123456,admin,Trail,Avanzado,Valencia
+2,Lucía Martín,lucia.martin@runnerhub.dev,123456,admin,10K,Principiante,Murcia
+3,Marta Sánchez,marta.sanchez@runnerhub.dev,123456,user,Media maratón,Avanzado,A Coruña
+4,Javier Torres,javier.torres@runnerhub.dev,123456,user,Trail,Avanzado,Bilbao
+5,Paula Navarro,paula.navarro@runnerhub.dev,123456,user,5K,Principiante,Bilbao
+6,Álvaro Gil,alvaro.gil@runnerhub.dev,123456,user,10K,Intermedio,Valencia
+7,Irene Moreno,irene.moreno@runnerhub.dev,123456,user,Media maratón,Principiante,Valladolid
+8,Sergio Castro,sergio.castro@runnerhub.dev,123456,user,10K,Intermedio,Madrid
+9,Elena Herrera,elena.herrera@runnerhub.dev,123456,user,5K,Avanzado,Bilbao
+10,Raúl Gómez,raul.gómez@runnerhub.dev,123456,user,10K,Avanzado,Murcia
+11,Andrea Martín,andrea.martín@runnerhub.dev,123456,user,5K,Principiante,A Coruña
+12,Diego Sánchez,diego.sánchez@runnerhub.dev,123456,user,Media maratón,Intermedio,Murcia
+13,Sara Torres,sara.torres@runnerhub.dev,123456,user,Maratón,Intermedio,Valencia
+14,Hugo Navarro,hugo.navarro@runnerhub.dev,123456,user,5K,Intermedio,Murcia
+15,Nuria Gil,nuria.gil@runnerhub.dev,123456,user,5K,Principiante,Zaragoza
+16,Pablo Moreno,pablo.moreno@runnerhub.dev,123456,user,Maratón,Principiante,A Coruña
+17,Claudia Castro,claudia.castro@runnerhub.dev,123456,user,5K,Principiante,Valencia
+18,Iván Herrera,ivan.herrera@runnerhub.dev,123456,user,Trail,Intermedio,Barcelona

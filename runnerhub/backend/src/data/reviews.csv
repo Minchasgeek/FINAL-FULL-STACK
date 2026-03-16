@@ -1,0 +1,37 @@
+id_review,shoe_id,user_id,rating,title,comment,recommended_for,verified_purchase,review_date
+1,3,1,5,Muy recomendables,Las recomendaría a cualquier runner con un perfil parecido al mío.,10K,Sí,2026-02-26
+2,5,2,5,Gran compra,Las recomendaría a cualquier runner con un perfil parecido al mío.,10K,No,2025-12-28
+3,7,3,5,Gran compra,"Buena respuesta, ajuste cómodo y sensación muy sólida al correr.",10K,Sí,2026-02-02
+4,9,4,5,Muy recomendables,Me han funcionado genial en entrenamientos largos y también en ritmos alegres.,Media maratón,Sí,2025-11-09
+5,11,5,5,Rinden genial,Me han funcionado genial en entrenamientos largos y también en ritmos alegres.,Media maratón,Sí,2026-02-03
+6,13,6,3,Aceptables,"No me han ido mal, pero quizá probaría otro modelo la próxima vez.",10K,Sí,2026-02-16
+7,15,7,4,Buenas sensaciones,Respuesta equilibrada y sensaciones positivas en casi todos los usos.,5K,Sí,2025-12-23
+8,17,8,5,Muy recomendables,Me han funcionado genial en entrenamientos largos y también en ritmos alegres.,Media maratón,No,2026-03-07
+9,19,9,4,Buenas sensaciones,Tienen buena amortiguación y me han dado confianza en carrera.,Trail,No,2025-11-03
+10,21,10,3,"Bien, sin más","Las noto correctas, sin destacar especialmente en mi caso.",Media maratón,No,2025-10-15
+11,23,11,5,Gran compra,"Buena respuesta, ajuste cómodo y sensación muy sólida al correr.",5K,Sí,2026-02-16
+12,25,12,4,Muy buenas,"Me gustan para entrenar, aunque no son mis favoritas para competir.",Media maratón,Sí,2025-12-20
+13,27,13,4,Muy buenas,Tienen buena amortiguación y me han dado confianza en carrera.,Trail,Sí,2026-02-19
+14,29,14,5,Top para mi objetivo,Muy cómodas y estables. Las usaría otra vez para esta distancia sin dudar.,5K,Sí,2026-01-17
+15,31,15,5,Top para mi objetivo,Me han funcionado genial en entrenamientos largos y también en ritmos alegres.,Maratón,Sí,2026-01-21
+16,33,16,5,Muy recomendables,Las recomendaría a cualquier runner con un perfil parecido al mío.,Trail,No,2026-01-11
+17,35,17,4,Muy buenas,Tienen buena amortiguación y me han dado confianza en carrera.,Trail,No,2026-01-23
+18,37,18,4,Buen equilibrio,Buen rendimiento general y bastante cómodas para el día a día.,10K,No,2025-10-11
+19,39,1,4,Muy buenas,"Me gustan para entrenar, aunque no son mis favoritas para competir.",Maratón,Sí,2025-10-22
+20,41,2,5,Gran compra,Las recomendaría a cualquier runner con un perfil parecido al mío.,Media maratón,Sí,2025-11-17
+21,43,3,4,Buen equilibrio,"Me gustan para entrenar, aunque no son mis favoritas para competir.",Maratón,Sí,2025-11-09
+22,45,4,4,Cumplen muy bien,"Me gustan para entrenar, aunque no son mis favoritas para competir.",Maratón,Sí,2026-01-04
+23,47,5,3,Esperaba más,"Cumplen, aunque en tiradas largas no me convencen del todo.",Trail,No,2026-02-01
+24,49,6,4,Muy buenas,Tienen buena amortiguación y me han dado confianza en carrera.,Media maratón,Sí,2026-01-31
+25,51,7,3,Esperaba más,"No me han ido mal, pero quizá probaría otro modelo la próxima vez.",Maratón,Sí,2025-12-17
+26,53,8,5,Gran compra,Las recomendaría a cualquier runner con un perfil parecido al mío.,Media maratón,No,2025-11-15
+27,55,9,4,Buen equilibrio,Tienen buena amortiguación y me han dado confianza en carrera.,Media maratón,Sí,2026-02-24
+28,57,10,5,Muy recomendables,"Buena respuesta, ajuste cómodo y sensación muy sólida al correr.",10K,No,2025-12-30
+29,59,11,5,Top para mi objetivo,Muy cómodas y estables. Las usaría otra vez para esta distancia sin dudar.,5K,No,2026-03-10
+30,61,12,5,Gran compra,Me han funcionado genial en entrenamientos largos y también en ritmos alegres.,Trail,No,2026-02-16
+31,63,13,4,Buen equilibrio,"Me gustan para entrenar, aunque no son mis favoritas para competir.",Media maratón,No,2025-11-23
+32,65,14,4,Buen equilibrio,Tienen buena amortiguación y me han dado confianza en carrera.,10K,No,2025-10-11
+33,67,15,5,Gran compra,Las recomendaría a cualquier runner con un perfil parecido al mío.,Trail,Sí,2026-03-05
+34,69,16,4,Muy buenas,Tienen buena amortiguación y me han dado confianza en carrera.,Media maratón,Sí,2026-02-11
+35,71,17,5,Gran compra,Muy cómodas y estables. Las usaría otra vez para esta distancia sin dudar.,5K,Sí,2026-01-01
+36,73,18,5,Gran compra,Me han funcionado genial en entrenamientos largos y también en ritmos alegres.,10K,Sí,2026-01-26
