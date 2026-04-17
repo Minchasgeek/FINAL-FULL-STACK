@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
 function Login() {
@@ -35,59 +35,71 @@ function Login() {
   };
 
   return (
-    <main className="main-container page-section">
-      <h1 style={{ marginBottom: "24px" }}>Iniciar sesión</h1>
+    <main className="main-container page-section auth-page">
+      <section className="auth-layout">
+        <div className="auth-info">
+          <h1>Vuelve a RunnerHub</h1>
+          <p>
+            Inicia sesión para publicar reseñas, gestionar tu perfil y acceder a
+            una experiencia más completa dentro del catálogo de zapatillas.
+          </p>
 
-      <form
-        onSubmit={handleSubmit}
-        style={{
-          maxWidth: "420px",
-          display: "grid",
-          gap: "16px",
-          background: "white",
-          padding: "24px",
-          borderRadius: "16px",
-          boxShadow: "var(--shadow-sm)",
-        }}
-      >
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-          style={{ padding: "12px", borderRadius: "8px", border: "1px solid var(--color-border)" }}
-        />
+          <ul className="auth-feature-list">
+            <li>Consulta tus reseñas y participa en la comunidad.</li>
+            <li>Accede a tu perfil y gestiona tu cuenta.</li>
+            <li>Si eres admin, controla marcas, zapatillas y comentarios.</li>
+          </ul>
+        </div>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Contraseña"
-          value={formData.password}
-          onChange={handleChange}
-          required
-          style={{ padding: "12px", borderRadius: "8px", border: "1px solid var(--color-border)" }}
-        />
+        <form onSubmit={handleSubmit} className="auth-card">
+          <div>
+            <h2>Iniciar sesión</h2>
+            <p style={{ color: "var(--color-muted)" }}>
+              Introduce tus credenciales para acceder.
+            </p>
+          </div>
 
-        {errorMessage && (
-          <p style={{ color: "var(--color-danger)" }}>{errorMessage}</p>
-        )}
+          <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+            style={{
+              padding: "12px",
+              borderRadius: "10px",
+              border: "1px solid var(--color-border)",
+            }}
+          />
 
-        <button
-          type="submit"
-          style={{
-            border: "none",
-            background: "var(--color-primary)",
-            color: "white",
-            padding: "12px",
-            borderRadius: "8px",
-            cursor: "pointer",
-          }}
-        >
-          Entrar
-        </button>
-      </form>
+          <input
+            type="password"
+            name="password"
+            placeholder="Contraseña"
+            value={formData.password}
+            onChange={handleChange}
+            required
+            style={{
+              padding: "12px",
+              borderRadius: "10px",
+              border: "1px solid var(--color-border)",
+            }}
+          />
+
+          {errorMessage && (
+            <p style={{ color: "var(--color-danger)" }}>{errorMessage}</p>
+          )}
+
+          <button type="submit" className="primary-btn">
+            Entrar
+          </button>
+
+          <p style={{ color: "var(--color-muted)", textAlign: "center" }}>
+            ¿No tienes cuenta? <Link to="/register">Regístrate</Link>
+          </p>
+        </form>
+      </section>
     </main>
   );
 }

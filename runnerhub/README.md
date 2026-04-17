@@ -1,4 +1,9 @@
 # RunnerHub
+## Demo
+
+- Frontend: http://localhost:5173/
+- Backend: http://localhost:3000
+- Repositorio: https://github.com/Minchasgeek/FINAL-FULL-STACK
 
 RunnerHub es una aplicación web Full Stack orientada a corredores que buscan zapatillas adecuadas según su disciplina, terreno y tipo de uso. La plataforma permite consultar un catálogo de zapatillas, filtrar resultados, ver detalles de cada modelo, leer y publicar reseñas, y gestionar marcas y zapatillas desde un panel de administración.
 
@@ -276,7 +281,7 @@ frontend/
 ### Clonar el repositorio
 
 ```bash
-git clone TU_REPOSITORIO
+git clone https://github.com/Minchasgeek/FINAL-FULL-STACK
 cd runnerhub
 
 ```
@@ -313,7 +318,7 @@ npm run dev
 ```bash
 http://localhost:5173
 ```
-# Varibales entorno
+# Variables entorno
 ## Backend
 ```bash
 PORT=3000
@@ -329,51 +334,45 @@ VITE_API_URL=http://localhost:3000/api/v1
 ```bash
 Users
 
-POST /api/v1/users/register
-
-POST /api/v1/users/login
-
-GET /api/v1/users/profile
-
-GET /api/v1/users
-
-DELETE /api/v1/users/:id
+| Método | Endpoint | Descripción | Autenticación |
+|--------|----------|-------------|---------------|
+| POST | /api/v1/users/register | Registrar usuario | Pública |
+| POST | /api/v1/users/login | Iniciar sesión | Pública |
+| GET | /api/v1/users/profile | Obtener perfil propio | Usuario autenticado |
+| PUT | /api/v1/users/profile | Actualizar perfil propio | Usuario autenticado |
+| DELETE | /api/v1/users/profile | Eliminar cuenta propia | Usuario autenticado |
+| GET | /api/v1/users | Obtener todos los usuarios | Admin |
+| DELETE | /api/v1/users/:id | Eliminar usuario por id | Admin |
 
 Brands
 
-GET /api/v1/brands
-
-GET /api/v1/brands/:id
-
-POST /api/v1/brands
-
-PUT /api/v1/brands/:id
-
-DELETE /api/v1/brands/:id
+| Método | Endpoint | Descripción | Autenticación |
+|--------|----------|-------------|---------------|
+| GET | /api/v1/brands | Obtener marcas | Pública |
+| GET | /api/v1/brands/:id | Obtener marca por id | Pública |
+| POST | /api/v1/brands | Crear marca | Admin |
+| PUT | /api/v1/brands/:id | Editar marca | Admin |
+| DELETE | /api/v1/brands/:id | Borrar marca | Admin |
 
 Shoes
 
-GET /api/v1/shoes
-
-GET /api/v1/shoes/:id
-
-POST /api/v1/shoes
-
-PUT /api/v1/shoes/:id
-
-DELETE /api/v1/shoes/:id
+| Método | Endpoint | Descripción | Autenticación |
+|--------|----------|-------------|---------------|
+| GET | /api/v1/shoes | Obtener zapatillas | Pública |
+| GET | /api/v1/shoes/:id | Obtener zapatilla por id | Pública |
+| POST | /api/v1/shoes | Crear zapatilla | Admin |
+| PUT | /api/v1/shoes/:id | Editar zapatilla | Admin |
+| DELETE | /api/v1/shoes/:id | Borrar zapatilla | Admin |
 
 Reviews
 
-GET /api/v1/reviews
-
-GET /api/v1/reviews/shoe/:shoeId
-
-POST /api/v1/reviews
-
-PUT /api/v1/reviews/:id
-
-DELETE /api/v1/reviews/:id
+| Método | Endpoint | Descripción | Autenticación |
+|--------|----------|-------------|---------------|
+| GET | /api/v1/reviews | Obtener todas las reseñas | Pública |
+| GET | /api/v1/reviews/shoe/:shoeId | Obtener reseñas de una zapatilla | Pública |
+| POST | /api/v1/reviews | Crear reseña | Usuario autenticado |
+| PUT | /api/v1/reviews/:id | Editar reseña propia | Usuario autenticado |
+| DELETE | /api/v1/reviews/:id | Borrar reseña propia o como admin | Usuario autenticado |
 ```
 ### Estado actual del proyecto
 
@@ -399,25 +398,24 @@ Actualmente el proyecto permite:
 
 ### Mejoras futuras
 
-Actualmente el proyecto permite:
+## Mejoras futuras
 
-- autenticación de usuarios
+- Integración real de subida de imágenes con Cloudinary.
 
-- gestión de roles
+- Sistema de favoritos para guardar zapatillas.
 
-- catálogo funcional de zapatillas
+- Búsqueda por texto en catálogo.
+- Paginación en los listados de administración y catálogo.
 
-- filtrado de zapatillas
+- Filtros dinámicos generados a partir de los datos reales del sistema.
 
-- visualización de detalle
+- Recuperación de contraseña y validaciones más completas.
 
-- creación y visualización de reseñas
+- Panel de administración con métricas y estadísticas.
 
-- panel de administración funcional
+- Moderación avanzada de reseñas.
 
-- creación de la base de datos a partir de CSV
-
-- integración completa entre frontend y backend
+- Mejoras adicionales de accesibilidad y experiencia móvil.
 
 ### Autor
 

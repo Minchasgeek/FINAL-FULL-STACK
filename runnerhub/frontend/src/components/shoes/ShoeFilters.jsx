@@ -133,6 +133,7 @@ function ShoeFilters({
             <option value="Entrenamiento">Entrenamiento</option>
             <option value="Competición">Competición</option>
             <option value="Mixtas">Mixtas</option>
+            <option value="Trail">Trail</option>
           </select>
         </div>
       </div>

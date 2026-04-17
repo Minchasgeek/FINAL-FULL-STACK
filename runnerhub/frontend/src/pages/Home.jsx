@@ -2,7 +2,43 @@ import { Link } from "react-router-dom";
 
 function Home() {
   return (
-    <main className="main-container page-section">
+  <main className="main-container page-section">
+  <section className="hero-video-section">
+    <video
+    className="hero-video-bg"
+    src="/home/runner-video.mp4"
+    autoPlay
+    muted
+    loop
+    playsInline
+    />
+
+    <div className="hero-video-overlay"></div>
+
+    <div className="hero-video-content">
+      <div className="hero-video-inner">
+        <span className="hero-badge">Plataforma para runners</span>
+
+        <h1>Encuentra tus zapatillas ideales para cada objetivo</h1>
+
+        <p>
+        Descubre modelos según distancia, terreno y tipo de uso. Consulta
+        características, compara opciones y lee reseñas de otros corredores
+        antes de elegir tu próxima zapatilla.
+        </p>
+
+        <div className="hero-video-actions">
+        <Link to="/shoes" className="primary-btn">
+          Explorar catálogo
+        </Link>
+
+        <Link to="/register" className="secondary-btn">
+          Crear cuenta
+        </Link>
+        </div>
+        </div>
+      </div>
+  </section>
       <section className="hero-grid" style={{ marginBottom: "40px" }}>
         <div className="card-surface hero-card">
           <span className="hero-badge">Plataforma para runners</span>

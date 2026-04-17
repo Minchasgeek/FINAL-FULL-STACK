@@ -1,5 +1,11 @@
 import { createContext, useEffect, useState } from "react";
-import { getProfile, loginUser, registerUser } from "../services/auth.service";
+import {
+  deleteOwnProfile,
+  getProfile,
+  loginUser,
+  registerUser,
+  updateProfile,
+} from "../services/auth.service";
 
 export const AuthContext = createContext();
 
@@ -44,6 +50,19 @@ export function AuthProvider({ children }) {
     return data;
   };
 
+  const updateCurrentUser = async (profileData) => {
+    const data = await updateProfile(profileData);
+    setUser(data.user);
+    return data;
+  };
+
+  const deleteCurrentUser = async () => {
+    const data = await deleteOwnProfile();
+    localStorage.removeItem("token");
+    setUser(null);
+    return data;
+  };
+
   const logout = () => {
     localStorage.removeItem("token");
     setUser(null);
@@ -56,6 +75,8 @@ export function AuthProvider({ children }) {
         isCheckingAuth,
         login,
         register,
+        updateCurrentUser,
+        deleteCurrentUser,
         logout,
         isAuthenticated: !!user,
       }}

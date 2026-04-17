@@ -9,8 +9,15 @@ const getShoes = async (req, res) => {
 
     if (brand) filters.brand = brand;
     if (discipline) filters.discipline = discipline;
-    if (terrain) filters.terrain = terrain;
     if (useType) filters.useType = useType;
+
+    if (terrain) {
+      if (terrain === "Trail") {
+        filters.terrain = { $in: ["Montaña", "Sendero técnico"] };
+      } else {
+        filters.terrain = terrain;
+      }
+    }
 
     const shoes = await Shoe.find(filters)
       .populate("brand")

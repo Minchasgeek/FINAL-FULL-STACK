@@ -6,7 +6,9 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import AdminDashboard from "../pages/AdminDashboard";
 import NotFound from "../pages/NotFound";
+import Profile from "../pages/Profile";
 import ProtectedRoute from "../components/common/ProtectedRoute";
+import PublicOnlyRoute from "../components/common/PublicOnlyRoute";
 
 function AppRouter() {
   return (
@@ -14,8 +16,34 @@ function AppRouter() {
       <Route path="/" element={<Home />} />
       <Route path="/shoes" element={<Shoes />} />
       <Route path="/shoes/:id" element={<ShoeDetail />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+
+      <Route
+        path="/login"
+        element={
+          <PublicOnlyRoute>
+            <Login />
+          </PublicOnlyRoute>
+        }
+      />
+
+      <Route
+        path="/register"
+        element={
+          <PublicOnlyRoute>
+            <Register />
+          </PublicOnlyRoute>
+        }
+      />
+
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <Profile />
+          </ProtectedRoute>
+        }
+      />
+
       <Route
         path="/admin"
         element={
@@ -24,6 +52,7 @@ function AppRouter() {
           </ProtectedRoute>
         }
       />
+
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

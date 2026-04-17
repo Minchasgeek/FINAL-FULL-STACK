@@ -96,6 +96,60 @@ const getProfile = async (req, res) => {
   }
 };
 
+const updateProfile = async (req, res) => {
+  try {
+    const { name, email } = req.body;
+
+    const existingUserWithEmail = await User.findOne({
+      email,
+      _id: { $ne: req.user._id },
+    });
+
+    if (existingUserWithEmail) {
+      return res.status(400).json({
+        message: "Ya existe otro usuario con ese email",
+      });
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(
+      req.user._id,
+      { name, email },
+      { new: true, runValidators: true }
+    ).select("-password");
+
+    return res.status(200).json({
+      message: "Perfil actualizado correctamente",
+      user: updatedUser,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Error al actualizar el perfil",
+      error: error.message,
+    });
+  }
+};
+
+const deleteOwnProfile = async (req, res) => {
+  try {
+    const deletedUser = await User.findByIdAndDelete(req.user._id);
+
+    if (!deletedUser) {
+      return res.status(404).json({
+        message: "Usuario no encontrado",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Cuenta eliminada correctamente",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Error al eliminar la cuenta",
+      error: error.message,
+    });
+  }
+};
+
 const getUsers = async (req, res) => {
   try {
     const users = await User.find().select("-password");
@@ -136,6 +190,8 @@ module.exports = {
   register,
   login,
   getProfile,
+  updateProfile,
+  deleteOwnProfile,
   getUsers,
   deleteUser,
 };

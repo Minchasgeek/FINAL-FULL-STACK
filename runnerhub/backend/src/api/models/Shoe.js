@@ -30,14 +30,17 @@ const shoeSchema = new mongoose.Schema(
     drop: {
       type: Number,
       required: [true, "El drop es obligatorio"],
+      min: [0, "El drop no puede ser negativo"],
     },
     weight: {
       type: Number,
       required: [true, "El peso es obligatorio"],
+      min: [0, "El peso no puede ser negativo"],
     },
     price: {
       type: Number,
       required: [true, "El precio es obligatorio"],
+      min: [0, "El precio no puede ser negativo"],
     },
     description: {
       type: String,

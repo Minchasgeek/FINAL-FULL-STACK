@@ -167,6 +167,7 @@ function ShoeForm({ brands, onSubmitShoe, shoeToEdit, onCancelEdit }) {
         value={formData.drop}
         onChange={handleChange}
         required
+        min="0"
         style={{ padding: "12px", borderRadius: "8px", border: "1px solid var(--color-border)" }}
       />
 
@@ -177,6 +178,7 @@ function ShoeForm({ brands, onSubmitShoe, shoeToEdit, onCancelEdit }) {
         value={formData.weight}
         onChange={handleChange}
         required
+        min="0"
         style={{ padding: "12px", borderRadius: "8px", border: "1px solid var(--color-border)" }}
       />
 
@@ -187,6 +189,8 @@ function ShoeForm({ brands, onSubmitShoe, shoeToEdit, onCancelEdit }) {
         value={formData.price}
         onChange={handleChange}
         required
+        min="0"
+        step="0.01"
         style={{ padding: "12px", borderRadius: "8px", border: "1px solid var(--color-border)" }}
       />
 

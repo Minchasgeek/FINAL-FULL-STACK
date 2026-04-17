@@ -11,6 +11,8 @@ import {
   getShoes,
   updateShoe,
 } from "../services/shoes.service";
+import { getUsers, deleteUserById } from "../services/users.service";
+import { getAllReviews, deleteReview } from "../services/reviews.service";
 import BrandForm from "../components/admin/BrandForm";
 import ShoeForm from "../components/admin/ShoeForm";
 
@@ -21,24 +23,30 @@ function AdminDashboard() {
 
   const [brandToEdit, setBrandToEdit] = useState(null);
   const [shoeToEdit, setShoeToEdit] = useState(null);
+  const [users, setUsers] = useState([]);
+  const [reviews, setReviews] = useState([]);
 
   const loadAdminData = async () => {
-    setIsLoading(true);
+  setIsLoading(true);
 
-    try {
-      const [brandsData, shoesData] = await Promise.all([
-        getBrands(),
-        getShoes(),
-      ]);
+  try {
+    const [brandsData, shoesData, usersData, reviewsData] = await Promise.all([
+      getBrands(),
+      getShoes(),
+      getUsers(),
+      getAllReviews(),
+    ]);
 
-      setBrands(brandsData);
-      setShoes(shoesData);
-    } catch (error) {
-      console.error("Error cargando datos de admin:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+    setBrands(brandsData);
+    setShoes(shoesData);
+    setUsers(usersData);
+    setReviews(reviewsData);
+  } catch (error) {
+    console.error("Error cargando datos de admin:", error);
+  } finally {
+    setIsLoading(false);
+  }
+};
 
   useEffect(() => {
     loadAdminData();
@@ -89,6 +97,27 @@ function AdminDashboard() {
     if (shoeToEdit?._id === id) setShoeToEdit(null);
     await loadAdminData();
   };
+  const handleDeleteUser = async (id) => {
+  const confirmed = window.confirm(
+    "¿Seguro que quieres eliminar este usuario?"
+  );
+
+  if (!confirmed) return;
+
+  await deleteUserById(id);
+  await loadAdminData();
+};
+
+const handleDeleteAdminReview = async (id) => {
+  const confirmed = window.confirm(
+    "¿Seguro que quieres eliminar esta reseña?"
+  );
+
+  if (!confirmed) return;
+
+  await deleteReview(id);
+  await loadAdminData();
+};
 
   return (
     <main className="main-container page-section">
@@ -144,25 +173,23 @@ function AdminDashboard() {
           >
             <h2 style={{ marginBottom: "16px" }}>Marcas ({brands.length})</h2>
 
-            <div style={{ display: "grid", gap: "12px" }}>
-              {brands.slice(0, 12).map((brand) => (
-                <div
-                  key={brand._id}
-                  style={{
-                    paddingBottom: "12px",
-                    borderBottom: "1px solid var(--color-border)",
-                    display: "flex",
-                    justifyContent: "space-between",
-                    gap: "12px",
-                    alignItems: "start",
-                  }}
-                >
+            <div
+                style={{
+                  display: "grid",
+                  gap: "12px",
+                  maxHeight: "520px",
+                  overflowY: "auto",
+                  paddingRight: "6px",
+                }}
+>
+              {brands.map((brand) => (
+                <div key={brand._id} className="admin-item-row">
                   <div>
                     <strong>{brand.name}</strong>
                     <p style={{ color: "var(--color-muted)" }}>{brand.country}</p>
                   </div>
 
-                  <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                  <div className="admin-item-actions">
                     <button
                       onClick={() => setBrandToEdit(brand)}
                       style={{
@@ -209,19 +236,17 @@ function AdminDashboard() {
               Zapatillas ({shoes.length})
             </h2>
 
-            <div style={{ display: "grid", gap: "12px" }}>
-              {shoes.slice(0, 12).map((shoe) => (
-                <div
-                  key={shoe._id}
-                  style={{
-                    paddingBottom: "12px",
-                    borderBottom: "1px solid var(--color-border)",
-                    display: "flex",
-                    justifyContent: "space-between",
+            <div
+                style={{
+                    display: "grid",
                     gap: "12px",
-                    alignItems: "start",
-                  }}
-                >
+                    maxHeight: "520px",
+                    overflowY: "auto",
+                    paddingRight: "6px",
+                }}
+>
+              {shoes.map((shoe) => (
+                <div key={shoe._id} className="admin-item-row">
                   <div>
                     <strong>{shoe.model}</strong>
                     <p style={{ color: "var(--color-muted)" }}>
@@ -229,7 +254,7 @@ function AdminDashboard() {
                     </p>
                   </div>
 
-                  <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                  <div className="admin-item-actions">
                     <button
                       onClick={() => setShoeToEdit(shoe)}
                       style={{
@@ -264,6 +289,113 @@ function AdminDashboard() {
           </div>
         </section>
       )}
+      <section
+  className="admin-grid"
+  style={{
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "24px",
+    marginTop: "24px",
+  }}
+>
+  <div
+    style={{
+      background: "white",
+      border: "1px solid var(--color-border)",
+      borderRadius: "16px",
+      padding: "20px",
+      boxShadow: "var(--shadow-sm)",
+    }}
+  >
+    <h2 style={{ marginBottom: "16px" }}>Usuarios ({users.length})</h2>
+
+    <div
+      style={{
+        display: "grid",
+        gap: "12px",
+        maxHeight: "520px",
+        overflowY: "auto",
+        paddingRight: "6px",
+      }}
+    >
+      {users.map((userItem) => (
+        <div key={userItem._id} className="admin-item-row">
+          <div>
+            <strong>{userItem.name}</strong>
+            <p style={{ color: "var(--color-muted)" }}>{userItem.email}</p>
+            <p style={{ color: "var(--color-muted)" }}>
+              Rol: {userItem.role}
+            </p>
+          </div>
+
+          <button
+            onClick={() => handleDeleteUser(userItem._id)}
+            style={{
+              border: "none",
+              background: "#fee2e2",
+              color: "#b91c1c",
+              padding: "8px 10px",
+              borderRadius: "8px",
+              cursor: "pointer",
+            }}
+          >
+            Borrar
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div
+    style={{
+      background: "white",
+      border: "1px solid var(--color-border)",
+      borderRadius: "16px",
+      padding: "20px",
+      boxShadow: "var(--shadow-sm)",
+    }}
+  >
+    <h2 style={{ marginBottom: "16px" }}>Reseñas ({reviews.length})</h2>
+
+    <div
+      style={{
+        display: "grid",
+        gap: "12px",
+        maxHeight: "520px",
+        overflowY: "auto",
+        paddingRight: "6px",
+      }}
+    >
+      {reviews.map((review) => (
+        <div key={review._id} className="admin-item-row">
+          <div>
+            <strong>{review.user?.name || "Usuario"}</strong>
+            <p style={{ color: "var(--color-muted)" }}>
+              {review.shoe?.model || "Zapatilla"}
+            </p>
+            <p style={{ color: "var(--color-muted)" }}>
+              {review.rating}/5 · {review.comment}
+            </p>
+          </div>
+
+          <button
+            onClick={() => handleDeleteAdminReview(review._id)}
+            style={{
+              border: "none",
+              background: "#fee2e2",
+              color: "#b91c1c",
+              padding: "8px 10px",
+              borderRadius: "8px",
+              cursor: "pointer",
+            }}
+          >
+            Borrar
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
     </main>
   );
 }

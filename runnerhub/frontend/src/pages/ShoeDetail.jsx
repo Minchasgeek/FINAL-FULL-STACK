@@ -3,7 +3,9 @@ import { useParams } from "react-router-dom";
 import { getShoeById } from "../services/shoes.service";
 import {
   createReview,
+  deleteReview,
   getReviewsByShoeId,
+  updateReview,
 } from "../services/reviews.service";
 import { useAuth } from "../hooks/useAuth";
 import ReviewList from "../components/reviews/ReviewList";
@@ -45,6 +47,21 @@ function ShoeDetail() {
     await createReview(reviewData);
     await loadShoeData();
   };
+  const handleUpdateReview = async (reviewId, reviewData) => {
+  await updateReview(reviewId, reviewData);
+  await loadShoeData();
+};
+
+const handleDeleteReview = async (reviewId) => {
+  const confirmed = window.confirm(
+    "¿Seguro que quieres eliminar esta reseña?"
+  );
+
+  if (!confirmed) return;
+
+  await deleteReview(reviewId);
+  await loadShoeData();
+};
 
   if (isLoading) {
     return (
@@ -92,14 +109,18 @@ function ShoeDetail() {
           }}
         >
           <img
-            src="/placeholder-shoe.png"
+            src={shoe.image || "/placeholder-shoe.png"}
             alt={shoe.model}
-            style={{
-              width: "100%",
-              maxHeight: "360px",
-              objectFit: "contain",
+            onError={(event) => {
+            event.target.onerror = null;
+            event.target.src = "/placeholder-shoe.png";
             }}
-          />
+          style={{
+            width: "100%",
+            maxHeight: "360px",
+            objectFit: "contain",
+          }}
+      />
         </div>
 
         <div
@@ -188,7 +209,11 @@ function ShoeDetail() {
       <section style={{ display: "grid", gap: "24px" }}>
         <div>
           <h2 style={{ marginBottom: "16px" }}>Reseñas</h2>
-          <ReviewList reviews={reviews} />
+          <ReviewList
+            reviews={reviews}
+            onUpdateReview={handleUpdateReview}
+            onDeleteReview={handleDeleteReview}
+          />
         </div>
 
         {isAuthenticated ? (

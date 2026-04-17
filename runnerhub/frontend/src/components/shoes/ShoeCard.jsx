@@ -13,8 +13,8 @@ function ShoeCard({ shoe }) {
         flexDirection: "column",
       }}
     >
-     <div
-  style={{
+      <div
+    style={{
     height: "220px",
     background: "#f1f5f9",
     display: "flex",
@@ -22,13 +22,17 @@ function ShoeCard({ shoe }) {
     justifyContent: "center",
     padding: "16px",
   }}
->
-  <img
-    src="/placeholder-shoe.png"
+  >
+    <img
+    src={shoe.image || "/placeholder-shoe.png"}
     alt={shoe.model}
+    onError={(event) => {
+      event.target.onerror = null;
+      event.target.src = "/placeholder-shoe.png";
+    }}
     style={{ maxHeight: "100%", objectFit: "contain" }}
-  />
-</div>
+    />
+  </div>
 
       <div
         style={{
@@ -91,7 +95,7 @@ function ShoeCard({ shoe }) {
               borderRadius: "999px",
               fontSize: "0.85rem",
             }}
-          >
+>
             {shoe.useType}
           </span>
         </div>
